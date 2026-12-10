@@ -1,2 +1,3 @@
-f=require('fs'),p='/input/',i=f.readdirSync(p)[0]
-f.writeFileSync('/output/'+i.replace('in','out'),(f.readFileSync(p+i)+'').replace(/\d+\n|(\w)\1*/g,(s,x)=>x?s.length+x:''))
+import*as Q from"node:fs"
+let y=Q.readdirSync("/input")[0],v=Q.readFileSync("/input/"+y,"utf8");v=v.slice(v.indexOf("\n")+1).replace(/([A-Z])\1*/g,(m,c)=>m.length+c)
+Q.writeFileSync("/output/"+y.slice(0,-3)+".out",v)
